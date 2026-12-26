@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помощник вайбкодера</title>
+<meta name="claude:search" content="Учебная страница для начинающих вайбкодеров на русском языке. Объясняет, что такое нейросеть и промт, показывает 3D-ядро, которое раскрывается при прокрутке, собирает промт из шести полей, сравнивает плохие и хорошие запросы и проверяет знания в мини-опросе.">
+<meta name="description" content="Сайт-помощник для начинающих вайбкодеров: основы ИИ, формула промта, конструктор, примеры и проверка знаний.">
+<meta name="theme-color" content="#cccccc">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#osnovy">Перейти к содержанию</a>
+
+<header class="bar" data-tone="light">
+  <a class="bar__name" href="#start" aria-label="Помощник вайбкодера, к началу">Помощник<br>вайбкодера</a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav class="bar__nav" id="menu" aria-label="Разделы">
+    <a href="#osnovy">Основы</a>
+    <a href="#promt">Промт</a>
+    <a href="#konstruktor">Конструктор</a>
+    <a href="#primery">Примеры</a>
+    <a href="#dialog">Диалог</a>
+    <a href="#tehniki">Техники</a>
+    <a href="#proverka">Проверка</a>
+  </nav>
+</header>
+<span class="road" aria-hidden="true"></span>
+
+<main>
+
+<!-- ============ Первый экран и разбор нейросети: кадры ядра двигает прокрутка ============ -->
+<section class="core" id="start" data-tone="light">
+  <span class="anchor" id="osnovy" style="--u:1.1"></span>
+  <span class="anchor" id="kak-rabotaet" style="--u:2.5"></span>
+  <div class="core__stage">
+    <picture class="core__poster">
+      <source media="(max-aspect-ratio: 1/1)" srcset="media/core/phone.webp" width="720" height="1600">
+      <img src="media/core/wide.webp" width="1920" height="1080" fetchpriority="high" alt="Ядро нейросети: шар из чёрного металла со стеклянным поясом, внутри видны слои с узлами и нитями. За ним стоят объёмные буквы «Помощник вайбкодера».">
+    </picture>
+    <canvas class="core__canvas" aria-hidden="true"></canvas>
+
+    <div class="core__safe">
+      <div class="hero is-on" data-on="-9 0.36">
+        <h1 class="hero__title">Помощник вайбкодера</h1>
+        <p class="hero__text">Помогает начинающим лучше разбираться в&nbsp;ИИ и&nbsp;делать меньше ошибок.</p>
+        <a class="btn" href="#osnovy">Начать с основ</a>
+      </div>
+
+      <div class="what" data-on="0.72 1.76">
+        <h2>Что такое нейросеть?</h2>
+        <p>Нейросеть — это компьютерная система, которая обучается находить закономерности в&nbsp;данных и&nbsp;выполнять задачи: писать тексты, создавать изображения, анализировать информацию, переводить языки и&nbsp;даже программировать.</p>
+      </div>
+
+      <div class="how" data-on="2.12 5.04">
+        <div class="how__head">
+          <h2>Как работает нейросеть?</h2>
+          <p>Упрощённо процесс выглядит так:</p>
+        </div>
+        <ol class="steps">
+          <li>Ты отправляешь запрос.</li>
+          <li>Нейросеть анализирует полученный текст или другие данные.</li>
+          <li>Использует закономерности, которым научилась во&nbsp;время обучения.</li>
+          <li>Формирует ответ.</li>
+          <li>Ты оцениваешь результат и&nbsp;при необходимости уточняешь запрос.</li>
+        </ol>
+      </div>
+
+      <div class="care" data-on="5.46 99">
+        <p><strong>Важно:</strong> нейросеть не&nbsp;думает и&nbsp;не&nbsp;понимает мир точно так&nbsp;же, как человек.</p>
+        <p>Она может ошибаться и&nbsp;создавать убедительно звучащую, но&nbsp;неверную информацию.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Что такое промт ============ -->
+<section class="ask light" id="chto-takoe-promt" data-tone="light">
+  <div class="wrap ask__grid">
+    <div class="ask__head">
+      <h2 data-hard>Что такое промт?</h2>
+      <p class="lead">Промт (prompt) — это инструкция или запрос, который ты отправляешь нейросети.</p>
+      <p>Например:</p>
+    </div>
+    <figure class="say say--bad" data-in>
+      <figcaption>Неудачный запрос</figcaption>
+      <blockquote data-type>«Расскажи про компьютеры».</blockquote>
+    </figure>
+    <figure class="say say--good" data-in>
+      <figcaption>Хороший запрос</figcaption>
+      <blockquote data-type="600">«Объясни, как устроен компьютер, для начинающего пользователя. Расскажи о&nbsp;процессоре, видеокарте, оперативной памяти и&nbsp;накопителе. Используй простые слова и&nbsp;примеры».</blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Переход ============ -->
+<section class="turn dark" data-tone="dark">
+  <div class="turn__pin">
+    <p class="wrap turn__text" data-words>Вот мы и&nbsp;разобрались с&nbsp;основами ИИ и&nbsp;вайбкода. Теперь приступим к&nbsp;самому важному.</p>
+  </div>
+</section>
+
+<!-- ============ Почему промт важен ============ -->
+<section class="why light" id="promt" data-tone="light">
+  <div class="wrap why__grid">
+    <h2 data-hard>Что такое промт и&nbsp;почему он&nbsp;важен?</h2>
+    <div class="why__text">
+      <p class="lead">Промт (prompt) — это текстовая инструкция, которую пользователь отправляет нейросети для выполнения определённой задачи.</p>
+      <p>Представь, что нейросеть — это специалист, которому ты поручил работу. Если объяснить ему задачу двумя словами, результат может оказаться совсем не&nbsp;таким, каким ты его представлял.</p>
+    </div>
+    <div class="why__rule" data-in>
+      <h3>Главный принцип</h3>
+      <p>Не&nbsp;заставляй нейросеть угадывать, что ты имеешь в&nbsp;виду. Объясняй ей, что именно тебе нужно.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Конструктор ============ -->
+<section class="build dark" id="konstruktor" data-tone="dark">
+  <div class="wrap build__grid">
+    <h2 class="build__title" data-hard>Формула идеального промта</h2>
+
+    <div class="build__stage" data-stage>
+      <canvas id="cube" tabindex="0" role="img" aria-label="Куб из шести металлических блоков. Каждая заполненная часть промта ставит свой блок на место."></canvas>
+    </div>
+
+    <form class="build__form" id="builder" autocomplete="off">
+      <div class="build__top">
+        <h3>Конструктор промта</h3>
+        <button class="link" type="button" id="demo">Показать на примере</button>
+        <button class="link" type="reset" id="clear" hidden>Очистить</button>
+      </div>
+      <div class="field">
+        <label for="p-role">1. Роль</label><p id="q-role">Кем должна выступать нейросеть?</p>
+        <textarea id="p-role" name="role" rows="1" aria-describedby="q-role" placeholder="Пример: Ты профессиональный веб-дизайнер с большим опытом."></textarea>
+      </div>
+      <div class="field">
+        <label for="p-task">2. Задача</label><p id="q-task">Что конкретно нужно сделать?</p>
+        <textarea id="p-task" name="task" rows="1" aria-describedby="q-task" placeholder="Пример: Разработай дизайн интернет-магазина мебели."></textarea>
+      </div>
+      <div class="field">
+        <label for="p-context">3. Контекст</label><p id="q-context">Для чего тебе нужен результат?</p>
+        <textarea id="p-context" name="context" rows="1" aria-describedby="q-context" placeholder="Пример: Сайт предназначен для продажи современной мебели."></textarea>
+      </div>
+      <div class="field">
+        <label for="p-rules">4. Требования</label><p id="q-rules">Какие условия необходимо соблюдать?</p>
+        <textarea id="p-rules" name="rules" rows="1" aria-describedby="q-rules" placeholder="Пример: Добавь каталог, корзину, фильтры и фотографии товаров."></textarea>
+      </div>
+      <div class="field">
+        <label for="p-style">5. Стиль</label><p id="q-style">Как должен выглядеть или звучать результат?</p>
+        <textarea id="p-style" name="style" rows="1" aria-describedby="q-style" placeholder="Пример: Используй минималистичный премиальный дизайн в стиле Apple."></textarea>
+      </div>
+      <div class="field">
+        <label for="p-format">6. Формат ответа</label><p id="q-format">Как представить результат?</p>
+        <textarea id="p-format" name="format" rows="1" aria-describedby="q-format" placeholder="Пример: Сначала покажи структуру проекта, затем предоставь полный код."></textarea>
+      </div>
+    </form>
+
+    <div class="result">
+      <h3 id="result-title">Твой промт</h3>
+      <p class="result__text" id="result" data-empty="Заполни поля, и готовый промт соберётся здесь."></p>
+      <div class="result__row">
+        <button class="btn" type="button" id="copy" disabled>Скопировать промт</button>
+        <span class="result__note" id="copy-note" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Сравнение ============ -->
+<section class="pair light" id="primery" data-tone="light">
+  <div class="wrap">
+    <h2 data-hard>Сравнение плохих и&nbsp;хороших промтов</h2>
+    <div class="pair__grid">
+      <div class="pair__stage" data-stage="bad"><canvas id="gear-bad" tabindex="0" role="img" aria-label="Кривой, расколотый механизм из грубого чугуна: колёса проворачиваются рывками и застревают."></canvas></div>
+      <div class="pair__stage" data-stage="good"><canvas id="gear-good" tabindex="0" role="img" aria-label="Точный стальной механизм: шестерни вращаются ровно и без остановки."></canvas></div>
+
+      <h3>Пример №1. Создание сайта</h3>
+      <figure class="say say--bad" data-gear="bad"><figcaption>Плохо</figcaption><blockquote>«Сделай сайт магазина».</blockquote></figure>
+      <figure class="say say--good" data-gear="good"><figcaption>Хорошо</figcaption><blockquote>«Ты опытный веб-разработчик и&nbsp;дизайнер. Создай интернет-магазин премиальной мебели. Добавь каталог товаров, фотографии, цены, фильтры, корзину и&nbsp;форму заказа. Дизайн должен быть минималистичным, современным и&nbsp;адаптированным под телефоны».</blockquote></figure>
+
+      <h3>Пример №2. Изучение сложной темы</h3>
+      <figure class="say say--bad" data-gear="bad"><figcaption>Плохо</figcaption><blockquote>«Объясни математику».</blockquote></figure>
+      <figure class="say say--good" data-gear="good"><figcaption>Хорошо</figcaption><blockquote>«Я ученик 9&nbsp;класса и&nbsp;плохо понимаю квадратные уравнения. Объясни тему с&nbsp;нуля простыми словами. Покажи решение трёх примеров, объясняя каждый шаг. В&nbsp;конце дай мне самостоятельное задание».</blockquote></figure>
+
+      <h3>Пример №3. Программирование</h3>
+      <figure class="say say--bad" data-gear="bad"><figcaption>Плохо</figcaption><blockquote>«Исправь мой код».</blockquote></figure>
+      <figure class="say say--good" data-gear="good"><figcaption>Хорошо</figcaption><blockquote>«Проанализируй мой код. Найди причину ошибки, объясни её и&nbsp;исправь. Не&nbsp;меняй существующую структуру проекта и&nbsp;не&nbsp;удаляй рабочие функции. Предоставь полный исправленный код и&nbsp;объясни, что изменилось».</blockquote></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Диалог ============ -->
+<section class="talk dark" id="dialog" data-tone="dark">
+  <div class="wrap talk__grid">
+    <h2 data-hard>Как правильно вести диалог с&nbsp;нейросетью</h2>
+    <div class="talk__text">
+      <p>Запомни главное: нейросеть — это всего лишь искусственный интеллект. Если ему что-то непонятно, он может сделать так, как думает сам, а&nbsp;не&nbsp;так, как хочешь&nbsp;ты.</p>
+      <p>Из-за этого нужно максимально подробно объяснять нейросети, чего ты хочешь, а&nbsp;лучше отправлять шаблоны. ИИ&nbsp;не&nbsp;может читать твои мысли.</p>
+    </div>
+    <p class="verbs">
+      <span class="verbs__small">Перед тем как писать промт, лучше</span>
+      <span class="verbs__line"><span class="verbs__big" data-verb="write">записать</span> <span class="verbs__small">его в&nbsp;блокнот или заметки,</span></span>
+      <span class="verbs__line"><span class="verbs__big" data-verb="read">перечитать</span> <span class="verbs__small">и</span></span>
+      <span class="verbs__line"><span class="verbs__big" data-verb="fix">исправить</span> <span class="verbs__small">недочёты.</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ Техники ============ -->
+<section class="tech light" id="tehniki" data-tone="light">
+  <h2 class="wrap" data-hard>Продвинутые техники общения</h2>
+  <ol class="tech__list">
+    <li data-tone="light"><div class="wrap">
+      <h3><span>Техника&nbsp;1.</span> Назначение роли</h3>
+      <div><p>Попроси ИИ выступить в&nbsp;роли специалиста определённой области.</p><p class="tech__say">Пример: «Выступи в&nbsp;роли профессионального маркетолога. Проанализируй мою идею бизнеса».</p></div>
+    </div></li>
+    <li data-tone="light"><div class="wrap">
+      <h3><span>Техника&nbsp;2.</span> Разделение задачи</h3>
+      <div><p>Большую задачу разделяй на&nbsp;последовательные этапы.</p><p class="tech__say">Пример: «Сначала разработай структуру сайта. После моего одобрения переходи к&nbsp;дизайну. Затем приступай к&nbsp;программированию».</p></div>
+    </div></li>
+    <li data-tone="light"><div class="wrap">
+      <h3><span>Техника&nbsp;3.</span> Работа с&nbsp;ограничениями</h3>
+      <div><p>Объясни, чего нейросеть не&nbsp;должна делать.</p><p class="tech__say">Пример: «Не&nbsp;используй сторонние библиотеки, не&nbsp;меняй существующие функции и&nbsp;не&nbsp;удаляй мои файлы».</p></div>
+    </div></li>
+    <li data-tone="dark"><div class="wrap">
+      <h3><span>Техника&nbsp;4.</span> Самопроверка</h3>
+      <div><p>Попроси ИИ проверить собственную работу.</p><p class="tech__say">Пример: «Проверь свой результат на&nbsp;ошибки, найди слабые места и&nbsp;предложи исправления».</p></div>
+    </div></li>
+    <li data-tone="dark"><div class="wrap">
+      <h3><span>Техника&nbsp;5.</span> Использование примеров</h3>
+      <div><p>Покажи референс или пример того, что тебе нравится.</p><p class="tech__say">Пример: «Используй это изображение как ориентир для дизайна, но&nbsp;не&nbsp;копируй его полностью».</p></div>
+    </div></li>
+  </ol>
+</section>
+
+<!-- ============ Проверка ============ -->
+<section class="quiz dark" id="proverka" data-tone="dark">
+  <form class="wrap quiz__grid" id="quiz">
+    <div class="quiz__side">
+      <h2 data-hard>Проверь свои знания</h2>
+      <p class="quiz__score" id="score"><span class="quiz__num"><b id="score-n">0</b> / 4</span></p>
+      <p class="quiz__state" id="score-text" role="status">Отвечено вопросов</p>
+      <button class="btn" type="submit" id="check">Проверить ответы</button>
+      <button class="btn btn--line" type="button" id="again" hidden>Пройти ещё раз</button>
+    </div>
+    <div class="quiz__list">
+      <fieldset data-right="1"><legend>1. Что лучше написать, если хочешь создать сайт?</legend>
+        <label><input type="radio" name="q1" value="0"><span>Сделай сайт</span></label>
+        <label><input type="radio" name="q1" value="1"><span>Создай интернет-магазин кроссовок с&nbsp;каталогом, ценами и&nbsp;корзиной</span></label>
+        <label><input type="radio" name="q1" value="2"><span>Сделай что-нибудь красивое</span></label>
+      </fieldset>
+      <fieldset data-right="2"><legend>2. Что делать, если ответ нейросети получился непонятным?</legend>
+        <label><input type="radio" name="q2" value="0"><span>Начать новый чат</span></label>
+        <label><input type="radio" name="q2" value="1"><span>Ничего не&nbsp;делать</span></label>
+        <label><input type="radio" name="q2" value="2"><span>Попросить объяснить проще и&nbsp;привести примеры</span></label>
+      </fieldset>
+      <fieldset data-right="0"><legend>3. Как лучше работать над большим проектом?</legend>
+        <label><input type="radio" name="q3" value="0"><span>Разбить работу на&nbsp;этапы</span></label>
+        <label><input type="radio" name="q3" value="1"><span>Попросить всё сделать одним сообщением</span></label>
+        <label><input type="radio" name="q3" value="2"><span>Не&nbsp;объяснять детали</span></label>
+      </fieldset>
+      <fieldset data-right="1"><legend>4. Можно&nbsp;ли полностью доверять ответам ИИ?</legend>
+        <label><input type="radio" name="q4" value="0"><span>Да, всегда</span></label>
+        <label><input type="radio" name="q4" value="1"><span>Нет, важную информацию нужно проверять</span></label>
+        <label><input type="radio" name="q4" value="2"><span>Только если ответ длинный</span></label>
+      </fieldset>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<footer class="end dark" data-tone="dark">
+  <canvas class="end__canvas" aria-hidden="true"></canvas>
+  <div class="wrap end__row">
+    <p class="end__name">Помощник<br>вайбкодера</p>
+    <a class="btn" href="#start">Вернуться к началу</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/core.js" defer></script>
+<script src="js/constructor.js" defer></script>
+<script src="js/quiz.js" defer></script>
+</body>
+</html>
